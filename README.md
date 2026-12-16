@@ -1,14 +1,18 @@
 # PermTree
 
+[简体中文](#简体中文) | [English](#english)
+
+---
+
+## 简体中文
+
 群晖共享文件夹的 Windows ACL 权限树管理工具。
 
 PermTree 以树形视图展示共享文件夹及其所有子文件夹的 ACL，支持批量修改权限、导出/导入 JSON 备份，并在执行修改前预览每一项变更。
 
-> Tree view and batch editor for Windows ACLs on Synology shared folders.
-
 界面语言：简体中文、繁體中文、English、Français、Русский、Español、العربية（RTL）。
 
-## 功能
+### 功能
 
 - **树形浏览**：显示共享文件夹和子文件夹的所有者、权限概览（允许 / 拒绝）及来源（显式 / 继承）。提供两种视图：
   - 紧凑视图：每个文件夹一行，权限以标签汇总（显式条目与继承条目样式区分）。
@@ -21,14 +25,14 @@ PermTree 以树形视图展示共享文件夹及其所有子文件夹的 ACL，�
 - **单条删除**：在详情面板中删除指定的显式 ACE。
 - **只读模式**：开启后禁止任何权限修改。
 
-## 界面语言
+### 界面语言
 
 - 套件模式跟随当前登录 DSM 账号的界面语言（`chs`、`cht`、`enu`、`fre`、`rus`、`spn`、`ara`），其他语言使用英文；不显示语言切换入口。
 - 独立程序模式根据浏览器语言选择，右上角可切换 7 种语言并记住选择。
 
-## 快速开始
+### 快速开始
 
-### 套件模式（推荐）
+#### 套件模式（推荐）
 
 1. 在 GitHub Releases 页面下载对应架构的 `.spk`：`x86_64`、`armv8` 或 `armv7`。也可以从源码构建，见 [开发与构建](docs/DEVELOPMENT.md)。
 2. 打开 DSM → 套件中心 → 手动安装。当前构建未签名，安装时需勾选确认。
@@ -42,7 +46,7 @@ PermTree 以树形视图展示共享文件夹及其所有子文件夹的 ACL，�
 - 套件不监听端口，界面和接口由 DSM Web 服务器提供，登录状态由 DSM 校验。
 - 未授权的共享文件夹会显示“权限不足”。
 
-### 独立程序模式
+#### 独立程序模式
 
 独立程序可通过 SSH 连接 NAS。先在 DSM 启用 SSH：控制面板 → 终端机和 SNMP → 启用 SSH 功能。可执行文件需自行构建（见 [开发与构建](docs/DEVELOPMENT.md)）。
 
@@ -59,7 +63,7 @@ permtree -mode ssh -ssh admin@192.168.1.10 -readonly -listen 127.0.0.1:8099
 
 启动后自动打开 `http://127.0.0.1:8099/`，加 `-open=false` 可关闭。直接在 NAS 本机运行时自动使用 `local` 模式。
 
-### 演示模式
+#### 演示模式
 
 没有 NAS 时可使用内存演示数据查看界面：
 
@@ -67,7 +71,7 @@ permtree -mode ssh -ssh admin@192.168.1.10 -readonly -listen 127.0.0.1:8099
 permtree -mode demo
 ```
 
-## 命令行参数
+### 命令行参数
 
 | 参数 | 说明 |
 | --- | --- |
@@ -85,7 +89,7 @@ permtree -mode demo
 | `-open=false` | 不自动打开浏览器 |
 | `-version` | 显示版本号 |
 
-## 安全与注意事项
+### 安全与注意事项
 
 - 修改 ACL 是高风险操作，建议先导出 JSON 备份。
 - 套件模式下 DSM 主菜单入口默认仅管理员可见；实际能操作的范围受套件用户 `sc-permtree` 的文件权限限制。
@@ -93,12 +97,12 @@ permtree -mode demo
 - 所有写操作先生成变更计划，确认后才执行；`/api/apply` 只接受以 `synoacltool` 开头的白名单命令，并拒绝包含 shell 元字符的参数。
 - 权限修改通过“先删除全部显式条目，再逐条添加”实现完全替换；中途失败会留下不完整状态，操作前请备份。
 
-## 卸载与更新
+### 卸载与更新
 
 - **卸载**：套件中心 → PermTree → 卸载。会移除程序与 `ui/`，保留 `var/` 下的设置（如只读模式），不会修改任何共享文件夹的 ACL。
 - **更新**：在套件中心手动安装新版 `.spk` 即可，支持静默升级并保留 `var/`；界面资源带版本号，不会使用旧的缓存页面。
 
-## 故障排查
+### 故障排查
 
 | 现象 | 排查 |
 | --- | --- |
@@ -111,18 +115,147 @@ permtree -mode demo
 | 扫描速度慢或中断 | 扫描深度过大时先扫描共享文件夹顶层，再逐层展开 |
 | 应用权限后部分条目没有变化 | 继承由上级目录控制，可勾选“重新应用继承”或检查上级目录的 ACL |
 
-## 已知限制
+### 已知限制
 
 - 只列出目录，不列出文件。
 - 读取任意子目录的 ACL 需要具备相应权限（套件用户需在 DSM 中授权）。
 - 权限修改为完全替换模式，中途失败会留下不完整状态；操作前请导出备份。
 
-## 更多文档
+### 更多文档
 
 - [HTTP API 与备份格式](docs/API.md)
 - [ACL 权限位参考](docs/ACL.md)
 - [开发与构建](docs/DEVELOPMENT.md)
 
-## License
+### License
+
+MIT
+
+---
+
+## English
+
+Tree view and batch editor for Windows ACL permissions on Synology shared folders.
+
+PermTree displays the ACL of a shared folder and all of its subfolders as a tree, supports batch permission changes and JSON backup export/import, and previews every change before it is applied.
+
+UI languages: 简体中文, 繁體中文, English, Français, Русский, Español, العربية (RTL).
+
+### Features
+
+- **Tree browsing**: shows the owner, permission summary (allowed / denied), and source (explicit / inherited) of shared folders and subfolders. Two views are available:
+  - Compact view: one row per folder, with permissions summarized as labels (explicit and inherited entries are styled differently).
+  - Detail view: one row per user/group, showing permission level, scope (this folder / subfolders / files), and inheritance level; inherited rows can be hidden.
+- **Filtering**: filter folders by "has explicit permissions", "contains deny entries", "inheritance disabled", and "no ACL".
+- **Recursive scan**: scan an entire shared folder at once with a configurable depth limit and live progress.
+- **Batch changes**: select multiple folders and apply a permission template (Full control, Read/Write, Read-only, Traverse-only, No access), or copy permissions from another folder. The permission editor groups checkboxes by management / read / write / execute; users and groups come from the NAS (local and domain accounts), and names are validated before a preview is generated.
+- **Change preview**: every write operation first generates a diff and the target `synoacltool` command list; nothing runs until you confirm.
+- **JSON export / import**: backups include each folder's ACL, user/group names, and uid/gid. Before import, PermTree computes the differences and checks whether each principal still exists on the target NAS and whether its uid/gid has changed (changed IDs trigger a warning; missing principals are skipped automatically); you then choose what to restore.
+- **Single-entry deletion**: remove a specific explicit ACE from the detail panel.
+- **Read-only mode**: disables all permission changes when enabled.
+
+### Interface language
+
+- Package mode follows the DSM UI language of the logged-in account (`chs`, `cht`, `enu`, `fre`, `rus`, `spn`, `ara`); other languages fall back to English, and no language switcher is shown.
+- Standalone mode picks the language from the browser; a selector in the top-right corner offers all 7 languages and remembers the choice.
+
+### Quick start
+
+#### Package mode (recommended)
+
+1. Download the `.spk` for your architecture from GitHub Releases: `x86_64`, `armv8`, or `armv7`. You can also build from source; see [Development](docs/DEVELOPMENT.md).
+2. Open DSM → Package Center → Manual Install. Current builds are unsigned, so you must confirm the warning during installation.
+3. Read-only mode can be enabled in the installation wizard.
+4. Grant access: Control Panel → Shared Folder → select a shared folder → Edit → Permissions → User type: "System internal user" → tick `sc-permtree` → choose "Full control" → Save. Grant access for every shared folder you want to manage.
+5. Open "PermTree" from the DSM main menu.
+
+Notes:
+
+- Requires DSM 7.0 or later. The package runs as the internal user `sc-permtree`, not root.
+- The package does not listen on any port; the UI and API are served by DSM's web server and login is verified by DSM.
+- Shared folders without authorization show "Permission denied".
+
+#### Standalone mode
+
+The standalone executable can connect to a NAS over SSH. First enable SSH in DSM: Control Panel → Terminal & SNMP → Enable SSH service. Build the executable from source first (see [Development](docs/DEVELOPMENT.md)).
+
+```bash
+# Password authentication (the password can also be provided via PERMTREE_PASSWORD)
+permtree -mode ssh -ssh admin@192.168.1.10:22 -password-file pass.txt
+
+# Key authentication
+permtree -mode ssh -ssh admin@192.168.1.10 -key ~/.ssh/id_ed25519
+
+# Read-only mode, localhost listener only
+permtree -mode ssh -ssh admin@192.168.1.10 -readonly -listen 127.0.0.1:8099
+```
+
+PermTree opens `http://127.0.0.1:8099/` on startup; pass `-open=false` to disable that. When run directly on the NAS, it selects `local` mode automatically.
+
+#### Demo mode
+
+With no NAS available, the UI runs on in-memory demo data:
+
+```bash
+permtree -mode demo
+```
+
+### Command-line flags
+
+| Flag | Description |
+| --- | --- |
+| `-mode local\|ssh\|demo` | Run mode. When omitted: `local` if `synoacltool` exists on this host; otherwise `ssh` if `-ssh` was given; otherwise `demo` |
+| `-ssh user@host:port` | SSH target; port defaults to `22`, user defaults to `admin` |
+| `-key <file>` | SSH private key file |
+| `-password` / `-password-file` | SSH password; `PERMTREE_PASSWORD` is also supported |
+| `-known-hosts <file>` | SSH host key fingerprint store. Defaults to `<data dir>/known_hosts` (standalone: `~/.permtree/known_hosts`); the first connection records the fingerprint, and a changed fingerprint is rejected |
+| `-insecure-hostkey` | Skip SSH host key verification (dangerous; password authentication is rejected, key authentication only) |
+| `-listen <address>` | HTTP listen address, default `127.0.0.1:8099`; ignored in `-cgi` mode |
+| `-token <token>` | Access token; `PERMTREE_TOKEN` is also supported. When empty, only local and LAN clients are accepted |
+| `-data <dir>` | Data directory (reads `readonly`, `token`); package mode detects `var/` automatically |
+| `-readonly` | Disable all write operations (in package mode this is controlled by `var/readonly`) |
+| `-cgi` | Run in CGI mode, invoked by DSM's web server |
+| `-open=false` | Do not open the browser automatically |
+| `-version` | Print the version |
+
+### Security notes
+
+- Changing ACLs is high-risk; export a JSON backup first.
+- In package mode the DSM main menu entry is visible to administrators only by default; what it can actually change is limited by the file permissions of `sc-permtree`.
+- In standalone mode, when `-token` is not set only local and LAN addresses are accepted; do not expose the listening port to the public internet.
+- Every write operation generates a change plan and waits for confirmation; `/api/apply` only accepts whitelisted commands starting with `synoacltool` and rejects arguments containing shell metacharacters.
+- Permission changes replace all explicit entries by deleting them and adding the new ones one by one; a failure midway leaves an incomplete state, so always back up first.
+
+### Uninstall and update
+
+- **Uninstall**: Package Center → PermTree → Uninstall. Removes the program and `ui/` but keeps settings under `var/` (such as read-only mode); it does not modify the ACL of any shared folder.
+- **Update**: install the new `.spk` manually in Package Center; silent upgrades are supported and `var/` is preserved. Asset URLs are versioned, so stale cached pages are not served.
+
+### Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Package reports "Permission denied" | Grant `sc-permtree` (Full control) on the affected shared folder as described in the installation steps |
+| Only some subfolders are unreadable | Those subfolders may have inheritance disabled or lack package user access; grant access on them or restore inheritance in the app |
+| The UI does not open | Make sure you opened it from the DSM main menu; in standalone mode check the `-listen` address and firewall |
+| Prompted for an access token | The server was started with `-token`; open the URL with `?t=<token>` or enter the token in the dialog |
+| SSH connection fails | Confirm SSH is enabled in DSM and the account, password, or key is correct |
+| SSH host key verification fails | The NAS host key changed (for example after reinstalling DSM) or there is a man-in-the-middle risk; after confirming it is expected, remove the host's line from the known-hosts file and retry |
+| Scan is slow or interrupted | With a large depth, scan the top level of the shared folder first, then expand level by level |
+| Some entries do not change after applying | Inheritance is controlled by parent folders; tick "Re-apply inheritance" or check the parent folder's ACL |
+
+### Known limitations
+
+- Only folders are listed; files are not shown.
+- Reading the ACL of an arbitrary subfolder requires sufficient permissions (in package mode, grant them to `sc-permtree` in DSM).
+- Permission changes are full replacements; a failure midway leaves an incomplete state, so export a backup beforehand.
+
+### Documentation
+
+- [HTTP API and backup format](docs/API.md) (in Chinese)
+- [ACL permission bits reference](docs/ACL.md) (in Chinese)
+- [Development and build](docs/DEVELOPMENT.md) (in Chinese)
+
+### License
 
 MIT
