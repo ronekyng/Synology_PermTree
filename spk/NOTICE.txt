@@ -1,0 +1,25 @@
+PermTree — Windows ACL permission tree for Synology shared folders
+==================================================================
+
+PermTree shows the Windows ACL permissions of every shared folder and its
+subfolders as a tree. See README.md for features, usage and security notes.
+
+License
+-------
+PermTree itself is released under the MIT license.
+
+Third-party components
+----------------------
+This package redistributes software built with the following third-party
+components; their copyright and license notices apply to the respective
+portions:
+
+* Go standard library and Go toolchain (golang.org) — BSD 3-Clause
+  Copyright (c) The Go Authors. https://go.dev/LICENSE
+* golang.org/x/crypto (SSH transport) — BSD 3-Clause
+  Copyright (c) The Go Authors.
+* golang.org/x/sys, golang.org/x/term — BSD 3-Clause
+  Copyright (c) The Go Authors.
+
+The BSD 3-Clause license text: https://go.dev/LICENSE or
+https://cs.opensource.google/go/x/crypto/+/master:LICENSE

@@ -1,0 +1,20 @@
+﻿{
+  "__SHELL_JS__": {
+    "SYNO.SDS.PermTree.Application": {
+      "type": "app",
+      "title": "PermTree",
+      "appWindow": "SYNO.SDS.PermTree.MainWindow",
+      "desc": "树形查看与批量修改共享文件夹及子文件夹的 ACL 权限",
+      "icon": "images/icon_{0}.png",
+      "allowMultiInstance": false,
+      "depend": ["SYNO.SDS.PermTree.MainWindow"]
+    },
+    "SYNO.SDS.PermTree.MainWindow": {
+      "type": "lib",
+      "title": "PermTree",
+      "icon": "images/icon_{0}.png",
+      "depend": ["SYNO.SDS.PermTree.Utils"]
+    },
+    "SYNO.SDS.PermTree.Utils": []
+  }
+}

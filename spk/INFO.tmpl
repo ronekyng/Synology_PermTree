@@ -1,0 +1,18 @@
+package="permtree"
+version="__VERSION__"
+displayname="PermTree"
+description="Tree view of Windows ACL permissions for shared folders and subfolders. Export/import JSON backups, apply permission presets, preview every change before applying. Seven interface languages, follows the DSM account language, runs without opening any port."
+maintainer="__MAINTAINER__"
+maintainer_url=""
+distributor="PermTree"
+distributor_url=""
+os_min_ver="7.0-40000"
+arch="__ARCH__"
+thirdparty="yes"
+
+# 界面完全由 DSM 自己的 Web 服务器提供（ui/www + ui/api.cgi），不监听任何端口
+dsmuidir="ui"
+dsmappname="SYNO.SDS.PermTree.Application"
+
+# 安装/卸载时重载 nginx 不是必需的（没有注册站点），保留空
+silent_upgrade="yes"

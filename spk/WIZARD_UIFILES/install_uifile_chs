@@ -1,0 +1,16 @@
+[{
+  "step_title": "PermTree 安装选项",
+  "items": [{
+    "type": "checkbox",
+    "subitems": [{
+      "key": "wizard_readonly",
+      "desc": "只读模式：只能查看和导出权限，不能修改",
+      "defaultValue": false
+    }]
+  }, {
+    "type": "label",
+    "subitems": [{
+      "desc": "安装后请到 控制面板 → 共享文件夹 → 编辑 → 权限，把“系统内部用户 sc-permtree”加入需要管理的共享文件夹。"
+    }]
+  }]
+}]

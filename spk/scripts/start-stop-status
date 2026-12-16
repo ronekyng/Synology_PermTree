@@ -1,0 +1,8 @@
+#!/bin/sh
+# PermTree has no daemon: DSM's web server runs ui/api.cgi on demand, so there is
+# no port to listen on and nothing to start or stop. DSM only shows the desktop
+# entry while the package reports "running".
+case "$1" in
+    status|start|stop|restart) exit 0 ;;
+    *) exit 0 ;;
+esac

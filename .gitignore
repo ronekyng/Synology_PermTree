@@ -1,0 +1,14 @@
+# build artifacts
+/dist/
+/build/
+/.toolchain/
+
+# generated icons
+/spk/PACKAGE_ICON.PNG
+/spk/PACKAGE_ICON_256.PNG
+/spk/ui/images/
+
+# local secrets
+*.pfx
+pass.txt
+password.txt

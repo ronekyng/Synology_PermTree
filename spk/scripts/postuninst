@@ -1,0 +1,3 @@
+#!/bin/sh
+# Keep ${SYNOPKG_PKGVAR} (token, logs) so upgrades and reinstalls keep working.
+exit 0

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Store the wizard answers (the package reads var/readonly on every CGI request).
+PKG_VAR="${SYNOPKG_PKGVAR:-/var/packages/permtree/var}"
+mkdir -p "${PKG_VAR}" 2>/dev/null
+
+case "${wizard_readonly}" in
+    yes|true|1|on) echo 1 > "${PKG_VAR}/readonly" ;;
+    *)             echo 0 > "${PKG_VAR}/readonly" ;;
+esac
+
+exit 0

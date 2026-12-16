@@ -1,0 +1,16 @@
+[{
+  "step_title": "PermTree setup",
+  "items": [{
+    "type": "checkbox",
+    "subitems": [{
+      "key": "wizard_readonly",
+      "desc": "Read-only mode: view and export permissions only, no changes allowed",
+      "defaultValue": false
+    }]
+  }, {
+    "type": "label",
+    "subitems": [{
+      "desc": "After installation, open Control Panel → Shared Folder → Edit → Permissions and grant the system internal user “sc-permtree” access to the shared folders you want to manage."
+    }]
+  }]
+}]

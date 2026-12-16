@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PermTree · 群晖文件夹权限树</title>
+<link rel="stylesheet" href="style.css?v=__VERSION__">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" fill="currentColor" opacity=".18"/>
+      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M8 15.5l2.5-3 2 2.2L16 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="brand-name">PermTree</span>
+  </div>
+  <div class="env">
+    <span id="modeBadge" class="badge">…</span>
+    <span id="targetLabel" class="target"></span>
+    <span id="roBadge" class="badge warn hidden">只读</span>
+  </div>
+  <div class="spacer"></div>
+  <div class="actions">
+    <button id="btnRefresh" class="btn ghost" title="重新读取共享文件夹">刷新</button>
+    <button id="btnExport" class="btn ghost">导出 JSON</button>
+    <label class="btn ghost" for="fileImport">导入 JSON</label>
+    <input id="fileImport" type="file" accept=".json,application/json" hidden>
+    <select id="langSelect" class="input lang-select hidden" aria-label="Language"></select>
+    <button id="btnTheme" class="btn ghost icon" title="切换主题">◐</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="side-block">
+      <div class="side-head">
+        <span>共享文件夹</span>
+        <button id="btnLoadShares" class="mini" title="重新读取">↻</button>
+      </div>
+      <div id="shareList" class="share-list"><div class="muted small">加载中…</div></div>
+    </div>
+
+    <div class="side-block">
+      <div class="side-head"><span>过滤</span></div>
+      <label class="check"><input type="checkbox" id="fExplicit"> 有显式权限</label>
+      <label class="check"><input type="checkbox" id="fDeny"> 含拒绝条目</label>
+      <label class="check"><input type="checkbox" id="fNoInherit"> 继承已关闭</label>
+      <label class="check"><input type="checkbox" id="fNoAcl"> 没有 ACL / 读取失败</label>
+      <label class="check"><input type="checkbox" id="fHideInherited"> 明细模式：隐藏继承行</label>
+    </div>
+
+    <div class="side-block">
+      <div class="side-head"><span>递归加载</span></div>
+      <div class="row-inline">
+        <label class="tiny">深度</label>
+        <input type="number" id="scanDepth" value="6" min="1" max="64" class="input num">
+        <button id="btnScan" class="btn primary small">扫描整棵树</button>
+      </div>
+      <div id="scanStatus" class="scan-status muted small"></div>
+    </div>
+
+    <div class="side-block stats">
+      <div class="side-head"><span>统计</span></div>
+      <div class="stat"><span>已加载文件夹</span><b id="statNodes">0</b></div>
+      <div class="stat"><span>显式条目</span><b id="statExplicit">0</b></div>
+      <div class="stat"><span>拒绝条目</span><b id="statDeny">0</b></div>
+      <div class="stat"><span>继承已关闭</span><b id="statNoInherit">0</b></div>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="toolbar">
+      <div class="search">
+        <input id="search" class="input" type="search" placeholder="搜索文件夹路径、用户或组…">
+      </div>
+      <button id="btnExpandAll" class="btn ghost small">展开全部</button>
+      <button id="btnCollapseAll" class="btn ghost small">折叠全部</button>
+      <div class="seg" id="viewToggle">
+        <button data-view="compact" title="每个文件夹一行，权限用标签汇总">紧凑</button>
+        <button data-view="detail" title="每个文件夹下面按用户/组逐行列出权限">明细</button>
+      </div>
+      <div class="spacer"></div>
+      <div id="selActions" class="sel-actions hidden">
+        <span class="sel-count"><b id="selCount">0</b> 项已选</span>
+        <button id="btnSetPerm" class="btn primary small">设置权限</button>
+        <button id="btnRestoreInherit" class="btn ghost small">恢复继承</button>
+        <button id="btnClearExplicit" class="btn ghost small danger">清除显式权限</button>
+        <button id="btnClearSel" class="btn ghost small">取消选择</button>
+      </div>
+    </div>
+
+    <div id="treeHead" class="row head">
+      <div class="c-sel"></div>
+      <div class="c-name">名称</div>
+      <div class="c-owner">所有者</div>
+      <div class="c-perms">权限概览</div>
+      <div class="c-state">状态</div>
+      <div class="c-act"></div>
+    </div>
+
+    <div id="tree" class="tree"></div>
+    <div id="empty" class="empty">
+      <div class="empty-art">🗂️</div>
+      <h3>先从左边选一个共享文件夹</h3>
+      <p class="muted">点击文件夹会展开子目录并在每一行直接显示权限，不需要像 File Station 那样逐个右键。</p>
+    </div>
+  </main>
+</div>
+
+<div id="drawer" class="drawer hidden" aria-hidden="true"></div>
+<div id="modalRoot"></div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="lang/zh-Hant.js?v=__VERSION__"></script>
+<script src="lang/fr.js?v=__VERSION__"></script>
+<script src="lang/ru.js?v=__VERSION__"></script>
+<script src="lang/es.js?v=__VERSION__"></script>
+<script src="lang/ar.js?v=__VERSION__"></script>
+<script src="i18n.js?v=__VERSION__"></script>
+<script src="app.js?v=__VERSION__"></script>
+</body>
+</html>

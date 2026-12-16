@@ -1,0 +1,47 @@
+{
+  "format": "permtree-backup",
+  "version": 1,
+  "createdAt": "2026-12-01T09:30:00.000Z",
+  "source": { "mode": "demo", "target": "演示数据" },
+  "share": "/volume1/团队共享",
+  "nodes": [
+    {
+      "path": "/volume1/团队共享",
+      "owner": "alice",
+      "ownerKind": "user",
+      "inheriting": false,
+      "support": true,
+      "archive": ["has_ACL", "is_support_ACL"],
+      "entries": [
+        { "kind": "user", "name": "alice", "allow": true, "perms": "rwxpdDaARWcCo", "inherit": "fd--", "level": 0 },
+        { "kind": "group", "name": "administrators", "allow": true, "perms": "rwxpdDaARWcCo", "inherit": "fd--", "level": 0 },
+        { "kind": "group", "name": "users", "allow": true, "perms": "r-x---a-R-c--", "inherit": "fd--", "level": 0 },
+        { "kind": "group", "name": "http", "allow": true, "perms": "r-x----------", "inherit": "fd--", "level": 0 }
+      ]
+    },
+    {
+      "path": "/volume1/团队共享/市场部",
+      "owner": "alice",
+      "ownerKind": "user",
+      "inheriting": true,
+      "support": true,
+      "archive": ["has_ACL", "is_support_ACL", "is_inherit"],
+      "entries": [
+        { "kind": "group", "name": "marketing", "allow": true, "perms": "rwxp--aARWc--", "inherit": "fd--", "level": 0 },
+        { "kind": "user", "name": "erin", "allow": false, "perms": "rwxpdDaARWcCo", "inherit": "fd--", "level": 0 },
+        { "kind": "user", "name": "alice", "allow": true, "perms": "rwxpdDaARWcCo", "inherit": "fd--", "level": 1 }
+      ]
+    },
+    {
+      "path": "/volume1/团队共享/归档",
+      "owner": "alice",
+      "ownerKind": "user",
+      "inheriting": true,
+      "support": true,
+      "archive": ["has_ACL", "is_support_ACL", "is_inherit"],
+      "entries": [
+        { "kind": "group", "name": "users", "allow": true, "perms": "r-x---a-R-c--", "inherit": "fd--", "level": 0 }
+      ]
+    }
+  ]
+}

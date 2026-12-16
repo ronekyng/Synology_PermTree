@@ -1,0 +1,3 @@
+#!/bin/sh
+# Nothing to do before installation.
+exit 0
